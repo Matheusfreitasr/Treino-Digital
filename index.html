@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treino Digital - Dona Lúcia</title>
+    <style>
+        :root {
+            --primary: #c1121f;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --text-muted: #666;
+            --success: #28a745; /* Adicionado: Verde Sucesso */
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* --- Header --- */
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            text-align: center;
+            border-left: 5px solid var(--primary);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .info-pessoal {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Aerobico Box --- */
+        .aerobico-alert {
+            background-color: #ffe3e3;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* --- Navegação (Abas) --- */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            border: none;
+            background: #e9ecef;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(193, 18, 31, 0.4);
+        }
+
+        /* --- Grid de Cards (Responsivo) --- */
+        .treino-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .treino-grid.active {
+            display: grid;
+        }
+
+        /* --- Estilo do Card --- */
+        .exercise-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease; /* Suaviza animações */
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent; /* Prepara para a borda verde */
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* --- CSS DO CHECKLIST (NOVO) --- */
+        .exercise-card.card-concluido {
+            opacity: 0.6;                 /* Fica transparente */
+            filter: grayscale(100%);      /* Fica preto e branco */
+            border-color: var(--success); /* Borda verde */
+            transform: scale(0.98);       /* Diminui um pouquinho */
+            box-shadow: none;
+        }
+        
+        .exercise-card.card-concluido .check-container {
+            background-color: var(--success);
+            border: 2px solid white;
+        }
+        /* ------------------------------- */
+
+        /* --- AJUSTE DA IMAGEM --- */
+        .card-image-container {
+            width: 100%;
+            height: 220px; 
+            background-color: white; 
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            padding: 5px; 
+        }
+
+        .card-content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .card-obs {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            background: #f1f1f1;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        .reps-badge {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .btn-video {
+            text-decoration: none;
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .btn-video:hover {
+            background-color: #a00f1a;
+        }
+
+        /* Checkbox customizado */
+        .check-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            display: flex; /* Centraliza o input */
+            align-items: center;
+            justify-content: center;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* Responsividade Mobile */
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.2rem;
+            }
+
+            .card-image-container {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🏋️‍♀️ Ficha de Treino 🏋️‍♀️</h1>
+            <div class="info-pessoal">
+                <p><strong>Dona Lúcia</strong></p>
+                <p>Avaliação: 04/02/26 | Validade: 04/04/26</p>
+            </div>
+        </header>
+
+        <div class="aerobico-alert">
+            <strong>🔥 Aeróbico (Pré/Pós Treino):</strong><br>
+            10min Bike 🚴‍♀️ + 10min Esteira 🏃‍♀️
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('serieA')">Série A </button>
+            <button class="tab-btn" onclick="switchTab('serieB')">Série B </button>
+        </div>
+
+        <div id="serieA" class="treino-grid active">
+        </div>
+
+        <div id="serieB" class="treino-grid">
+        </div>
+    </div>
+
+    <script>
+        /* INSTRUÇÕES PARA O DEV:
+           Seus links já estão configurados aqui abaixo.
+        */
+
+        const serieA = [
+            { 
+                nome: "Leg Horizontal", 
+                reps: "3 x 15", 
+                obs: "Carga Leve", 
+                img: "img/leg-horizontal.gif",
+                videoUrl: "https://youtu.be/lD4cs5pNPYE?si=JE9DCH4BVnzUuT2U&t=11" 
+            },
+            { 
+                nome: "Sumô c/ Bastão", 
+                reps: "3 x 15", 
+                obs: "Com Bastão", 
+                img: "img/agachamento-sumo.gif",
+                videoUrl: "https://youtu.be/ulsj7aQzJew?si=gHzhyrpp6_9DM6vf" 
+            },
+            { 
+                nome: "Leg 45", 
+                reps: "3 x 15", 
+                obs: "Carga Leve", 
+                img: "img/leg-45.gif",
+                videoUrl: "https://youtu.be/z1RGt-_PdFw?si=K__0FEOLNP5y1ndR&t=415" 
+            },
+            { 
+                nome: "Extensora", 
+                reps: "3 x 12", 
+                img: "img/extensora.gif",
+                videoUrl: "https://youtu.be/Svq2T3L9oKo?si=dPL_xNkeIxZj95eM&t=17" 
+            },
+            { 
+                nome: "Flexora Sentada", 
+                reps: "3 x 12", 
+                img: "img/flexora.gif",
+                videoUrl: "https://youtu.be/_TDeIBSoKzk?si=mDqpRbB-NBhv5UHM" 
+            },
+            { 
+                nome: "Glúteo Máquina", 
+                reps: "3 x 12", 
+                obs: "Carga Leve", 
+                img: "img/gluteo.gif",
+                videoUrl: "https://youtu.be/iQAHZjXkNi8?si=0pkfTKg0hYsUf6fy" 
+            },
+            { 
+                nome: "Abdução Máquina", 
+                reps: "3 x 15", 
+                obs: "50% Amplitude", 
+                img: "img/abdutora.gif",
+                videoUrl: "https://youtu.be/50qHGus1TZk?si=rGx2gBHwnMtaJs2n" 
+            },
+            { 
+                nome: "Adução Máquina", 
+                reps: "3 x 12", 
+                obs: "50% Amplitude", 
+                img: "img/adutora.gif",
+                videoUrl: "https://youtu.be/ombACeG0fC4?si=Sn9tw8TPPPfpIUzw" 
+            }
+        ];
+
+        const serieB = [
+            { 
+                nome: "Supino Sentada", 
+                reps: "3 x 20", 
+                img: "img/supino.gif",
+                videoUrl: "https://youtu.be/M4Iagnqx4cg?si=e3whE0qfKGMUTCL3" 
+            },
+            { 
+                nome: "Puxador Frente", 
+                reps: "3 x 20", 
+                img: "img/puxador.gif",
+                videoUrl: "https://youtube.com/shorts/xWpjSf6ofD4?si=n47H9kG2RbK_tLbj" 
+            },
+            { 
+                nome: "Elevação Lateral", 
+                reps: "3 x 10", 
+                img: "img/elevacao-lat.gif",
+                videoUrl: "https://youtu.be/W5hRdgwEoEA?si=zz6o8uBcwMpHhEVZ" 
+            },
+            { 
+                nome: "Tríceps Pulley", 
+                reps: "3 x 17", 
+                obs: "Corda/Barra", 
+                img: "img/triceps.gif",
+                videoUrl: "https://youtu.be/G4H4Z8l4gP4?si=Hz6HucmVmwhPFHrk" 
+            },
+            { 
+                nome: "Rosca Alternada", 
+                reps: "3 x 17", 
+                obs: "Bíceps", 
+                img: "img/rosca.gif",
+                videoUrl: "https://youtu.be/pCRet8krZvg?si=kA-vR13cSuD83roi" 
+            },
+            { 
+                nome: "Pant. Leg Horizontal", 
+                reps: "3 x 17", 
+                img: "img/panturrilha.gif",
+                videoUrl: "https://youtu.be/vDLyWRDXpbM?si=WiK9jMaPYicmgbKN" 
+            },
+            { 
+                nome: "Abdominal Supra", 
+                reps: "3 x 20", 
+                obs: "Chão/Máquina", 
+                img: "img/abd-supra.gif",
+                videoUrl: "https://youtu.be/mfkfUkj24co?si=whkfpHdhQPEJcX04" 
+            },
+            { 
+                nome: "Abdominal Oblíquo", 
+                reps: "3 x 20", 
+                obs: "Cruzado", 
+                img: "img/abd-obliquo.gif",
+                videoUrl: "https://youtu.be/Smr8ipkN5A0?si=GZPipO8NjX4MRHaz" 
+            }
+        ];
+
+        // Função para renderizar os cards
+        function renderCards(data, elementId) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = ""; 
+
+            data.forEach((ex, index) => {
+                
+                let linkAction = "";
+                let linkTarget = "";
+                
+                if (ex.videoUrl && ex.videoUrl.trim() !== "") {
+                    linkAction = `href="${ex.videoUrl}"`;
+                    linkTarget = 'target="_blank"';
+                } else {
+                    linkAction = `href="javascript:alert('⚠️ Link ainda não cadastrado para este exercício!')"`;
+                    linkTarget = '';
+                }
+
+                // Placeholder caso o GIF não carregue
+                const placeholder = "https://placehold.co/600x400/e0e0e0/333?text=GIF+do+Exercicio";
+
+                const card = `
+                <div class="exercise-card">
+                    <div class="card-image-container">
+                        <div class="check-container">
+                            <input type="checkbox" onchange="toggleStatus(this)" title="Marcar como feito">
+                        </div>
+                        <img src="${ex.img}" onerror="this.src='${placeholder}'" alt="${ex.nome}">
+                    </div>
+                    <div class="card-content">
+                        <div>
+                            <div class="card-title">${ex.nome}</div>
+                            ${ex.obs ? `<span class="card-obs">${ex.obs}</span>` : ''}
+                        </div>
+                        <div class="card-footer">
+                            <span class="reps-badge">🔄 ${ex.reps}</span>
+                            <a ${linkAction} ${linkTarget} class="btn-video">
+                                ▶ Ver Execução
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+                container.innerHTML += card;
+            });
+        }
+
+        // --- FUNÇÃO DE STATUS DO CHECKBOX (NOVA) ---
+        function toggleStatus(checkbox) {
+            // Acha o elemento pai com a classe 'exercise-card'
+            const card = checkbox.closest('.exercise-card');
+            
+            if(checkbox.checked) {
+                card.classList.add('card-concluido');
+            } else {
+                card.classList.remove('card-concluido');
+            }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.treino-grid').forEach(grid => grid.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Inicialização
+        renderCards(serieA, 'serieA');
+        renderCards(serieB, 'serieB');
+
+    </script>
+
+</body>
+
+</html>
